@@ -1,0 +1,18 @@
+{
+  "data_version": "v1.0.0",
+  "eval_version": "v1.0.0",
+  "train_path": "data/tickets_train.csv",
+  "train_rows": 200,
+  "train_class_counts": {
+    "academic_docs": 50,
+    "billing_grants": 50,
+    "campus_facility": 50,
+    "it_access": 50
+  },
+  "train_sha256": "ad5a585c856cbdb0ea55cd03116ef61de7af9a4ae0b911c8398a23301d754d2d",
+  "eval_path": "eval/eval_cases.jsonl",
+  "eval_total_cases": 20,
+  "eval_valid_cases": 17,
+  "eval_invalid_cases": 3,
+  "eval_sha256": "bf951eaee5f359c02a582a2450dc5f39bd3a5abfb5d0f91873ce9823595cbe88"
+}

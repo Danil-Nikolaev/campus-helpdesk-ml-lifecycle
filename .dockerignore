@@ -1,0 +1,17 @@
+.git/
+.venv/
+.venv_airflow/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+mlflow.db
+mlartifacts/
+mlruns/
+runs/
+airflow_home/
+logs/
+tests/
+dags/
+.github/
+.DS_Store

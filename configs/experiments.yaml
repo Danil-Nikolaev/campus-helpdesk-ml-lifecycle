@@ -1,0 +1,63 @@
+seed: 42
+confidence_threshold: 0.55
+
+classes:
+  - it_access
+  - billing_grants
+  - academic_docs
+  - campus_facility
+
+profiles:
+  baseline:
+    model_version: "1.0.0-baseline"
+    release_id: "release_v0_baseline"
+    feature_version: "tfidf_word_small_v1"
+    description: "Базовая модель на word unigrams с малым словарем (не учитывает морфологию и опечатки)"
+    vectorizer:
+      type: "word_only"
+      ngram_range: [1, 1]
+      max_features: 45
+      min_df: 3
+      sublinear_tf: false
+    classifier:
+      type: "logistic_regression"
+      C: 0.2
+      max_iter: 500
+      class_weight: null
+
+  stable_v1:
+    model_version: "1.1.0-stable"
+    release_id: "release_v1"
+    feature_version: "tfidf_word_bigrams_v1"
+    description: "Первая рабочая версия на полном word TF-IDF (1,2)-граммах для демонстрации релиза и отката"
+    vectorizer:
+      type: "word_only"
+      ngram_range: [1, 2]
+      max_features: 1500
+      min_df: 1
+      sublinear_tf: true
+    classifier:
+      type: "logistic_regression"
+      C: 1.5
+      max_iter: 1000
+      class_weight: "balanced"
+
+  candidate:
+    model_version: "2.0.0-candidate"
+    release_id: "release_v2"
+    feature_version: "tfidf_word_char_wb_v2"
+    description: "Целевая версия с объединением word (1,2)-грамм и char_wb (3,5)-грамм"
+    vectorizer:
+      type: "word_plus_char"
+      word_ngram_range: [1, 2]
+      word_min_df: 1
+      char_ngram_range: [3, 5]
+      char_min_df: 2
+      sublinear_tf: true
+      word_weight: 0.5
+      char_weight: 1.0
+    classifier:
+      type: "logistic_regression"
+      C: 2.0
+      max_iter: 1000
+      class_weight: "balanced"

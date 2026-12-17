@@ -1,0 +1,7 @@
+# Пороги выпуска объявлены заранее, до финального сравнения моделей.
+quality_gate:
+  primary_metric: "macro_f1"
+  min_macro_f1: 0.80
+  min_class_f1: 0.65
+  min_invalid_rejection_rate: 1.0
+  min_valid_cases: 15

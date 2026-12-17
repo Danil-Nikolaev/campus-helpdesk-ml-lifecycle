@@ -1,0 +1,16 @@
+.venv/
+.venv_airflow/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.joblib
+mlflow.db
+mlflow.db-journal
+mlartifacts/
+mlruns/
+runs/
+runtime_models/
+airflow_home/
+logs/
+.DS_Store

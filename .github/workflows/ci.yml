@@ -1,0 +1,69 @@
+name: ML Lifecycle CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify-lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check repository hygiene (no .env or hardcoded secrets)
+        run: |
+          test ! -f .env
+          python -c "
+          import pathlib, re, sys
+          patterns = [re.compile(r'sk-[A-Za-z0-9]{20,}'), re.compile(r'ghp_[A-Za-z0-9]{20,}'), re.compile(r'AKIA[0-9A-Z]{16}')]
+          for p in pathlib.Path('.').rglob('*'):
+              if p.is_file() and '.git' not in p.parts:
+                  try:
+                      txt = p.read_text(encoding='utf-8')
+                  except Exception:
+                      continue
+                  for pat in patterns:
+                      if pat.search(txt):
+                          print(f'Potential secret in {p}')
+                          sys.exit(1)
+          print('Hygiene check passed')
+          "
+
+      - name: Verify quality gate blocks baseline
+        run: |
+          set +e
+          python -m pipeline.run --profile baseline --run-id ci_baseline --tracking-uri sqlite:///ci_mlflow.db
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            echo "ERROR: baseline unexpectedly passed quality gate"
+            exit 1
+          fi
+          echo "Expected block confirmed (exit code $code)"
+
+      - name: Run pipeline and quality gate for candidate
+        run: |
+          python -m pipeline.run --profile candidate --run-id ci_candidate --alias production --tracking-uri sqlite:///ci_mlflow.db
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Build Docker image and run container smoke-test
+        run: |
+          docker build --build-arg RELEASE_DIR=runtime_models/release_v2 -t helpdesk-router:ci .
+          docker run -d --name helpdesk-ci -p 8000:8000 helpdesk-router:ci
+          python scripts/smoke_test.py --base-url http://127.0.0.1:8000 --expected-release release_v2
+          docker rm -f helpdesk-ci

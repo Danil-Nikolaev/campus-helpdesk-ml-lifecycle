@@ -1,0 +1,8 @@
+-r requirements-service.txt
+mlflow==2.19.0
+SQLAlchemy==2.0.36
+pandas==2.2.3
+matplotlib==3.10.0
+PyYAML==6.0.2
+pytest==8.3.4
+httpx==0.28.1
