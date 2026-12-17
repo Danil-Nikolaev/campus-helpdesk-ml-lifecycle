@@ -12,14 +12,11 @@ from airflow.models.param import Param
 from airflow.operators.python import PythonOperator
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
 
-from pipeline.evaluate import run_evaluate
-from pipeline.prepare import run_prepare
-from pipeline.publish import run_publish
-from pipeline.train import run_train
-from pipeline.validate import run_validate
+
+def _ensure_project_path() -> None:
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
 
 
 def _resolve_run_dir(dag_run_id: str, run_tag: str) -> Path:
@@ -28,6 +25,9 @@ def _resolve_run_dir(dag_run_id: str, run_tag: str) -> Path:
 
 
 def task_prepare(**context) -> str:
+    _ensure_project_path()
+    from pipeline.prepare import run_prepare
+
     params = context["params"]
     run_dir = _resolve_run_dir(context["run_id"], params.get("run_tag", ""))
     out = run_prepare(run_dir=run_dir)
@@ -35,6 +35,9 @@ def task_prepare(**context) -> str:
 
 
 def task_train(**context) -> str:
+    _ensure_project_path()
+    from pipeline.train import run_train
+
     params = context["params"]
     run_dir = _resolve_run_dir(context["run_id"], params.get("run_tag", ""))
     out = run_train(run_dir=run_dir, profile=params["profile"])
@@ -42,6 +45,9 @@ def task_train(**context) -> str:
 
 
 def task_evaluate(**context) -> str:
+    _ensure_project_path()
+    from pipeline.evaluate import run_evaluate
+
     params = context["params"]
     run_dir = _resolve_run_dir(context["run_id"], params.get("run_tag", ""))
     tracking_uri = os.getenv("MLFLOW_TRACKING_URI") or f"sqlite:///{PROJECT_ROOT / 'mlflow.db'}"
@@ -54,6 +60,9 @@ def task_evaluate(**context) -> str:
 
 
 def task_validate(**context) -> str:
+    _ensure_project_path()
+    from pipeline.validate import run_validate
+
     params = context["params"]
     run_dir = _resolve_run_dir(context["run_id"], params.get("run_tag", ""))
     out = run_validate(run_dir=run_dir)
@@ -61,6 +70,9 @@ def task_validate(**context) -> str:
 
 
 def task_publish(**context) -> str:
+    _ensure_project_path()
+    from pipeline.publish import run_publish
+
     params = context["params"]
     run_dir = _resolve_run_dir(context["run_id"], params.get("run_tag", ""))
     out = run_publish(run_dir=run_dir, alias=params.get("alias", "production"))
