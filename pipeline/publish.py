@@ -39,6 +39,7 @@ def run_publish(
     alias: str = "production",
     releases_dir: Path | None = None,
     runtime_models_dir: Path | None = None,
+    update_committed_manifest: bool = False,
 ) -> Path:
     gate_path = run_dir / "gate_report.json"
     if not gate_path.exists():
@@ -74,8 +75,6 @@ def run_publish(
     target_model = rt_root / release_id / "model.joblib"
     _atomic_copy(Path(train_meta["model_path"]), target_model)
 
-    # Atomic write of release manifest (small JSON committed in artifacts/releases/)
-    rel_root = releases_dir or (PROJECT_ROOT / "artifacts" / "releases")
     manifest: dict[str, Any] = {
         "published_at": utc_now_iso(),
         "release_id": release_id,
@@ -104,12 +103,20 @@ def run_publish(
         else str(target_model),
     }
 
-    manifest_path = rel_root / f"{release_id}_manifest.json"
-    atomic_write_json(manifest_path, manifest)
+    runtime_manifest_path = rt_root / release_id / "release_manifest.json"
+    atomic_write_json(runtime_manifest_path, manifest)
 
-    # Also store local copy next to the runtime model for easy Docker packaging
-    atomic_write_json(rt_root / release_id / "release_manifest.json", manifest)
-    return manifest_path
+    if releases_dir is not None:
+        manifest_path = releases_dir / f"{release_id}_manifest.json"
+        atomic_write_json(manifest_path, manifest)
+        return manifest_path
+
+    if update_committed_manifest:
+        committed_path = PROJECT_ROOT / "artifacts" / "releases" / f"{release_id}_manifest.json"
+        atomic_write_json(committed_path, manifest)
+        return committed_path
+
+    return runtime_manifest_path
 
 
 def main() -> None:
@@ -117,12 +124,14 @@ def main() -> None:
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--registry-model-name", type=str, default=None)
     parser.add_argument("--alias", type=str, default="production")
+    parser.add_argument("--update-committed-manifest", action="store_true")
     args = parser.parse_args()
 
     out = run_publish(
         run_dir=args.run_dir,
         registry_model_name=args.registry_model_name,
         alias=args.alias,
+        update_committed_manifest=args.update_committed_manifest,
     )
     print(f"Published release manifest to {out}")
 

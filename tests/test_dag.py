@@ -5,6 +5,8 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
+import pytest
+
 DAG_PATH = Path(__file__).resolve().parent.parent / "dags" / "helpdesk_lifecycle_dag.py"
 
 
@@ -23,7 +25,7 @@ def test_dag_loads_if_airflow_installed() -> None:
     try:
         from airflow.models import DagBag
     except ImportError:
-        return
+        pytest.skip("apache-airflow is not installed in this environment")
 
     dag_bag = DagBag(dag_folder=str(DAG_PATH.parent), include_examples=False)
     assert not dag_bag.import_errors, f"DAG import errors: {dag_bag.import_errors}"

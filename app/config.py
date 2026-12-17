@@ -29,7 +29,7 @@ def load_config() -> ServiceConfig:
         service_version=os.getenv("SERVICE_VERSION", "0.2.0"),
         model_path=Path(os.getenv("MODEL_PATH", "runtime_models/release_v2/model.joblib")),
         release_manifest_path=Path(
-            os.getenv("RELEASE_MANIFEST_PATH", "artifacts/releases/release_v2_manifest.json")
+            os.getenv("RELEASE_MANIFEST_PATH", "runtime_models/release_v2/release_manifest.json")
         ),
         confidence_threshold=float(os.getenv("CONFIDENCE_THRESHOLD", "0.55")),
         max_text_length=int(os.getenv("MAX_TEXT_LENGTH", "1000")),

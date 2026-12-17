@@ -100,7 +100,7 @@
       "text": "Забронировали переговорку для защиты проекта, а дверь закрыта и карточка доступа не открывает замок"
     }
   ],
-  "mlflow_tracking_uri": "sqlite:////Users/danilnikolaev/university/HSE/module 6/ml_lifecycle/mlflow.db",
+  "mlflow_tracking_uri": "sqlite:///mlflow.db",
   "mlflow_experiment_name": "helpdesk_ticket_routing",
   "mlflow_experiment_id": "1",
   "mlflow_run_id": "1ee78e394c0b4380b8e4f6ac656ef743"

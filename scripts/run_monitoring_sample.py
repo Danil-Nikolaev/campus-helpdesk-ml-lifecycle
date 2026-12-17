@@ -40,7 +40,7 @@ def main() -> None:
     parser.add_argument(
         "--manifest-path",
         type=Path,
-        default=Path("artifacts/releases/release_v2_manifest.json"),
+        default=Path("runtime_models/release_v2/release_manifest.json"),
     )
     parser.add_argument("--out-dir", type=Path, default=Path("artifacts/monitoring"))
     args = parser.parse_args()

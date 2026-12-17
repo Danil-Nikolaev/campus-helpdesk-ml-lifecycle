@@ -283,7 +283,12 @@ def run_evaluate(
             ),
         )
 
-        report["mlflow_tracking_uri"] = uri
+        stored_uri = uri
+        prefix = f"sqlite:///{PROJECT_ROOT.resolve()}/"
+        if stored_uri.startswith(prefix):
+            stored_uri = "sqlite:///" + stored_uri.removeprefix(prefix)
+
+        report["mlflow_tracking_uri"] = stored_uri
         report["mlflow_experiment_name"] = exp_name
         report["mlflow_experiment_id"] = run.info.experiment_id
         report["mlflow_run_id"] = run.info.run_id

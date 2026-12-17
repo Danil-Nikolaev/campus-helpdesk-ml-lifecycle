@@ -80,7 +80,7 @@ def create_app(
             status_code=422,
             content={
                 "error_code": "schema_validation_error",
-                "detail": "Некорректная схема запроса: ожидается JSON с строковым полем text",
+                "detail": "Некорректная схема запроса: ожидается JSON со строковым полем text",
                 "request_id": request_id,
             },
         )

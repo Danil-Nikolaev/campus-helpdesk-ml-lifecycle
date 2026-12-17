@@ -73,7 +73,7 @@
       "text": "Заплатил за проживание в общежитии через банк, но в бухгалтерии долг за комнату всё ещё висит"
     }
   ],
-  "mlflow_tracking_uri": "sqlite:////Users/danilnikolaev/university/HSE/module 6/ml_lifecycle/mlflow.db",
+  "mlflow_tracking_uri": "sqlite:///mlflow.db",
   "mlflow_experiment_name": "helpdesk_ticket_routing",
   "mlflow_experiment_id": "1",
   "mlflow_run_id": "d56b07f7f44a4d50a478ec7eff0bb3b4"

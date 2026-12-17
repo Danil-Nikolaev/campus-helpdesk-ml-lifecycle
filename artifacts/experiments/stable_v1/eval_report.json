@@ -82,7 +82,7 @@
       "text": "Не пускает в электронную зачётку, но при этом оценки за экзамен в расписании тоже пропали"
     }
   ],
-  "mlflow_tracking_uri": "sqlite:////Users/danilnikolaev/university/HSE/module 6/ml_lifecycle/mlflow.db",
+  "mlflow_tracking_uri": "sqlite:///mlflow.db",
   "mlflow_experiment_name": "helpdesk_ticket_routing",
   "mlflow_experiment_id": "1",
   "mlflow_run_id": "4b93e04f96644758a3896efd39f8e52e"
