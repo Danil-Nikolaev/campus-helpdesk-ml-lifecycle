@@ -1,0 +1,149 @@
+{
+  "experiment_name": "helpdesk_ticket_routing",
+  "experiment_id": "1",
+  "runs": [
+    {
+      "run_id": "4b93e04f96644758a3896efd39f8e52e",
+      "run_name": "stable_v1_ef55a8b",
+      "status": "FINISHED",
+      "profile": "stable_v1",
+      "model_version": "1.1.0-stable",
+      "feature_version": "tfidf_word_bigrams_v1",
+      "git_commit": "ef55a8b",
+      "data_version": "v1.0.0",
+      "eval_version": "v1.0.0",
+      "airflow_dag_run_id": "manual__2026-12-15T00:00:00+00:00",
+      "quality_gate_status": "PASS",
+      "metrics": {
+        "macro_f1": 0.8875,
+        "accuracy": 0.8824,
+        "min_class_f1": 0.75,
+        "invalid_rejection_rate": 1.0,
+        "errors_count": 2.0,
+        "avg_inference_ms": 0.206,
+        "model_size_kb": 125.87,
+        "f1_academic_docs": 0.75,
+        "f1_billing_grants": 1.0,
+        "f1_campus_facility": 1.0,
+        "f1_it_access": 0.8
+      }
+    },
+    {
+      "run_id": "1ee78e394c0b4380b8e4f6ac656ef743",
+      "run_name": "baseline_ef55a8b",
+      "status": "FINISHED",
+      "profile": "baseline",
+      "model_version": "1.0.0-baseline",
+      "feature_version": "tfidf_word_small_v1",
+      "git_commit": "ef55a8b",
+      "data_version": "v1.0.0",
+      "eval_version": "v1.0.0",
+      "airflow_dag_run_id": "manual__2026-12-16T00:00:00+00:00",
+      "quality_gate_status": "FAIL",
+      "metrics": {
+        "macro_f1": 0.7827,
+        "accuracy": 0.7647,
+        "min_class_f1": 0.6667,
+        "invalid_rejection_rate": 1.0,
+        "errors_count": 4.0,
+        "avg_inference_ms": 0.159,
+        "model_size_kb": 5.04,
+        "f1_academic_docs": 0.75,
+        "f1_billing_grants": 0.8571,
+        "f1_campus_facility": 0.8571,
+        "f1_it_access": 0.6667
+      }
+    },
+    {
+      "run_id": "4d997e9cef7449fb8dc85e8fbdc117e1",
+      "run_name": "candidate_ef55a8b",
+      "status": "FINISHED",
+      "profile": "candidate",
+      "model_version": "2.0.0-candidate",
+      "feature_version": "tfidf_word_char_wb_v2",
+      "git_commit": "ef55a8b",
+      "data_version": "v1.0.0",
+      "eval_version": "v1.0.0",
+      "airflow_dag_run_id": "manual__2026-12-17T00:00:00+00:00",
+      "quality_gate_status": "PASS",
+      "metrics": {
+        "macro_f1": 0.9365,
+        "accuracy": 0.9412,
+        "min_class_f1": 0.8571,
+        "invalid_rejection_rate": 1.0,
+        "errors_count": 1.0,
+        "avg_inference_ms": 0.495,
+        "model_size_kb": 391.15,
+        "f1_academic_docs": 1.0,
+        "f1_billing_grants": 0.8571,
+        "f1_campus_facility": 0.8889,
+        "f1_it_access": 1.0
+      }
+    },
+    {
+      "run_id": "d56b07f7f44a4d50a478ec7eff0bb3b4",
+      "run_name": "candidate_ef55a8b",
+      "status": "FINISHED",
+      "profile": "candidate",
+      "model_version": "2.0.0-candidate",
+      "feature_version": "tfidf_word_char_wb_v2",
+      "git_commit": "ef55a8b",
+      "data_version": "v1.0.0",
+      "eval_version": "v1.0.0",
+      "airflow_dag_run_id": "manual__2026-12-18T00:00:00+00:00",
+      "quality_gate_status": "PASS",
+      "metrics": {
+        "macro_f1": 0.9365,
+        "accuracy": 0.9412,
+        "min_class_f1": 0.8571,
+        "invalid_rejection_rate": 1.0,
+        "errors_count": 1.0,
+        "avg_inference_ms": 0.52,
+        "model_size_kb": 391.15,
+        "f1_academic_docs": 1.0,
+        "f1_billing_grants": 0.8571,
+        "f1_campus_facility": 0.8889,
+        "f1_it_access": 1.0
+      }
+    }
+  ],
+  "registry": {
+    "model_name": "helpdesk_ticket_router",
+    "aliases": {
+      "previous": 1,
+      "production": 3
+    },
+    "versions": [
+      {
+        "version": 1,
+        "run_id": "4b93e04f96644758a3896efd39f8e52e",
+        "status": "READY",
+        "tags": {
+          "release_id": "release_v1",
+          "git_commit": "ef55a8b",
+          "profile": "stable_v1"
+        }
+      },
+      {
+        "version": 2,
+        "run_id": "4d997e9cef7449fb8dc85e8fbdc117e1",
+        "status": "READY",
+        "tags": {
+          "release_id": "release_v2",
+          "git_commit": "ef55a8b",
+          "profile": "candidate"
+        }
+      },
+      {
+        "version": 3,
+        "run_id": "d56b07f7f44a4d50a478ec7eff0bb3b4",
+        "status": "READY",
+        "tags": {
+          "release_id": "release_v2",
+          "git_commit": "ef55a8b",
+          "profile": "candidate"
+        }
+      }
+    ]
+  }
+}

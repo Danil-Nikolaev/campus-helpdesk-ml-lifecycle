@@ -1,0 +1,5 @@
+<Task(PythonOperator): prepare>
+    <Task(PythonOperator): train>
+        <Task(PythonOperator): evaluate>
+            <Task(PythonOperator): validate>
+                <Task(PythonOperator): publish>

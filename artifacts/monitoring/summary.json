@@ -1,0 +1,23 @@
+{
+  "release_id": "release_v2",
+  "model_version": "2.0.0-candidate",
+  "mlflow_run_id": "d56b07f7f44a4d50a478ec7eff0bb3b4",
+  "git_commit": "ef55a8b",
+  "summary": {
+    "requests_total": 14,
+    "predict_ok_total": 11,
+    "errors_4xx": 3,
+    "errors_5xx": 0,
+    "low_confidence_total": 4,
+    "low_confidence_rate": 0.3636,
+    "latency_p50_ms": 0.573,
+    "latency_p95_ms": 1.381,
+    "latency_max_ms": 2.497,
+    "category_distribution": {
+      "it_access": 2,
+      "billing_grants": 4,
+      "academic_docs": 3,
+      "campus_facility": 2
+    }
+  }
+}

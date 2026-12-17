@@ -1,0 +1,37 @@
+{
+  "validated_at": "2026-12-17T13:48:51+00:00",
+  "status": "FAIL",
+  "profile": "baseline",
+  "model_version": "1.0.0-baseline",
+  "release_id": "release_v0_baseline",
+  "mlflow_run_id": "1ee78e394c0b4380b8e4f6ac656ef743",
+  "checks": [
+    {
+      "rule": "macro_f1",
+      "actual": 0.7827,
+      "threshold": 0.8,
+      "passed": false
+    },
+    {
+      "rule": "min_class_f1",
+      "actual": 0.6667,
+      "threshold": 0.65,
+      "passed": true
+    },
+    {
+      "rule": "invalid_rejection_rate",
+      "actual": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    {
+      "rule": "valid_cases",
+      "actual": 17,
+      "threshold": 15,
+      "passed": true
+    }
+  ],
+  "failed_rules": [
+    "macro_f1"
+  ]
+}

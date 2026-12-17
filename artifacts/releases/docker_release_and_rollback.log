@@ -1,0 +1,290 @@
+=== Build helpdesk-router:v1 (stable_v1 / release_v1) ===
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.00kB done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 2.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 202B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 174.24kB 0.0s done
+#5 DONE 0.1s
+
+#4 [1/8] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 sha256:f5ebb705d755eab74aae1a83976d33fba8d116e3019f21d3b96c8bf6f5331c8c 5.67kB / 5.67kB done
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 0.2s
+#4 sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 0B / 1.27MB 0.2s
+#4 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 0B / 12.06MB 0.2s
+#4 sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 10.37kB / 10.37kB done
+#4 sha256:d85015f061f0c189e6cc615135bf107d344b9eedcfaaf9d13c45aca0377c6a35 1.75kB / 1.75kB done
+#4 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 1.05MB / 12.06MB 1.2s
+#4 sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 1.27MB / 1.27MB 1.3s done
+#4 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 3.15MB / 12.06MB 1.4s
+#4 sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 0B / 248B 1.4s
+#4 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 4.19MB / 12.06MB 1.5s
+#4 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 7.34MB / 12.06MB 1.7s
+#4 sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 248B / 248B 1.6s done
+#4 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 10.49MB / 12.06MB 1.9s
+#4 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 12.06MB / 12.06MB 1.9s done
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 2.10MB / 30.20MB 2.4s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 4.19MB / 30.20MB 3.1s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 6.29MB / 30.20MB 3.7s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 8.39MB / 30.20MB 4.0s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 10.49MB / 30.20MB 4.3s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 12.58MB / 30.20MB 4.5s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 14.68MB / 30.20MB 4.7s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 16.78MB / 30.20MB 4.9s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 18.87MB / 30.20MB 5.1s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 20.97MB / 30.20MB 5.3s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 23.07MB / 30.20MB 5.5s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 26.21MB / 30.20MB 5.7s
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 28.31MB / 30.20MB 5.9s
+#4 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6
+#4 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 6.0s done
+#4 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.6s done
+#4 extracting sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 0.0s done
+#4 extracting sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 0.1s
+#4 extracting sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 0.3s done
+#4 extracting sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 done
+#4 DONE 7.2s
+
+#6 [2/8] WORKDIR /app
+#6 DONE 0.6s
+
+#7 [3/8] COPY requirements-service.txt .
+#7 DONE 0.0s
+
+#8 [4/8] RUN pip install --no-cache-dir -r requirements-service.txt
+#8 1.527 Collecting fastapi==0.115.6 (from -r requirements-service.txt (line 1))
+#8 2.080   Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+#8 2.250 Collecting uvicorn==0.34.0 (from -r requirements-service.txt (line 2))
+#8 2.318   Downloading uvicorn-0.34.0-py3-none-any.whl.metadata (6.5 kB)
+#8 2.662 Collecting pydantic==2.10.4 (from -r requirements-service.txt (line 3))
+#8 2.801   Downloading pydantic-2.10.4-py3-none-any.whl.metadata (29 kB)
+#8 3.139 Collecting scikit-learn==1.5.2 (from -r requirements-service.txt (line 4))
+#8 3.234   Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (13 kB)
+#8 3.791 Collecting numpy==1.26.4 (from -r requirements-service.txt (line 5))
+#8 3.843   Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (62 kB)
+#8 4.290 Collecting scipy==1.14.1 (from -r requirements-service.txt (line 6))
+#8 4.378   Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (113 kB)
+#8 4.627 Collecting joblib==1.4.2 (from -r requirements-service.txt (line 7))
+#8 4.744   Downloading joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+#8 4.897 Collecting python-dotenv==1.0.1 (from -r requirements-service.txt (line 8))
+#8 5.012   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+#8 5.195 Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r requirements-service.txt (line 1))
+#8 5.278   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+#8 5.436 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r requirements-service.txt (line 1))
+#8 5.552   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 5.714 Collecting click>=7.0 (from uvicorn==0.34.0->-r requirements-service.txt (line 2))
+#8 5.825   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 5.966 Collecting h11>=0.8 (from uvicorn==0.34.0->-r requirements-service.txt (line 2))
+#8 6.095   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 6.237 Collecting annotated-types>=0.6.0 (from pydantic==2.10.4->-r requirements-service.txt (line 3))
+#8 6.366   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 7.434 Collecting pydantic-core==2.27.2 (from pydantic==2.10.4->-r requirements-service.txt (line 3))
+#8 7.495   Downloading pydantic_core-2.27.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.6 kB)
+#8 7.641 Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2->-r requirements-service.txt (line 4))
+#8 7.773   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#8 7.927 Collecting anyio<5,>=3.4.0 (from starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r requirements-service.txt (line 1))
+#8 8.045   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 8.194 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r requirements-service.txt (line 1))
+#8 8.316   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 8.451 Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+#8 8.625 Downloading uvicorn-0.34.0-py3-none-any.whl (62 kB)
+#8 8.745 Downloading pydantic-2.10.4-py3-none-any.whl (431 kB)
+#8 9.182 Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (12.1 MB)
+#8 12.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 4.5 MB/s eta 0:00:00
+#8 12.08 Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (13.9 MB)
+#8 13.15    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.9/13.9 MB 13.1 MB/s eta 0:00:00
+#8 13.21 Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (35.3 MB)
+#8 15.14    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 18.2 MB/s eta 0:00:00
+#8 15.23 Downloading joblib-1.4.2-py3-none-any.whl (301 kB)
+#8 15.34 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+#8 15.48 Downloading pydantic_core-2.27.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (1.8 MB)
+#8 15.63    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 11.9 MB/s eta 0:00:00
+#8 15.71 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 15.85 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 15.96 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 16.10 Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+#8 16.20 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#8 16.34 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 16.47 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 16.58 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 16.71 Installing collected packages: typing-extensions, threadpoolctl, python-dotenv, numpy, joblib, idna, h11, click, annotated-types, uvicorn, scipy, pydantic-core, anyio, starlette, scikit-learn, pydantic, fastapi
+#8 21.47 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.6 h11-0.16.0 idna-3.22 joblib-1.4.2 numpy-1.26.4 pydantic-2.10.4 pydantic-core-2.27.2 python-dotenv-1.0.1 scikit-learn-1.5.2 scipy-1.14.1 starlette-0.41.3 threadpoolctl-3.8.0 typing-extensions-4.16.0 uvicorn-0.34.0
+#8 21.47 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 21.96 
+#8 21.96 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 21.96 [notice] To update, run: pip install --upgrade pip
+#8 DONE 23.0s
+
+#9 [5/8] COPY app/ ./app/
+#9 DONE 0.1s
+
+#10 [6/8] COPY runtime_models/release_v1/model.joblib /app/model/model.joblib
+#10 DONE 0.0s
+
+#11 [7/8] COPY runtime_models/release_v1/release_manifest.json /app/model/release_manifest.json
+#11 DONE 0.0s
+
+#12 [8/8] RUN useradd --create-home --shell /bin/bash appuser && chown -R appuser:appuser /app
+#12 DONE 0.2s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.6s done
+#13 writing image sha256:2454853220871da2d38725cc94ca01f17844fbc7a6c4f4abab0ec86575e0da28 done
+#13 naming to docker.io/library/helpdesk-router:v1 done
+#13 DONE 0.6s
+
+View build details: docker-desktop://dashboard/build/orbstack/orbstack/z76m8y9lb0178x4ws8ig6hg6i
+=== Build helpdesk-router:v2 (candidate / release_v2) ===
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.00kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 202B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 402.86kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/8] WORKDIR /app
+#6 CACHED
+
+#7 [3/8] COPY requirements-service.txt .
+#7 CACHED
+
+#8 [4/8] RUN pip install --no-cache-dir -r requirements-service.txt
+#8 1.404 Collecting fastapi==0.115.6 (from -r requirements-service.txt (line 1))
+#8 1.814   Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+#8 1.998 Collecting uvicorn==0.34.0 (from -r requirements-service.txt (line 2))
+#8 2.068   Downloading uvicorn-0.34.0-py3-none-any.whl.metadata (6.5 kB)
+#8 2.468 Collecting pydantic==2.10.4 (from -r requirements-service.txt (line 3))
+#8 2.593   Downloading pydantic-2.10.4-py3-none-any.whl.metadata (29 kB)
+#8 2.938 Collecting scikit-learn==1.5.2 (from -r requirements-service.txt (line 4))
+#8 3.029   Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (13 kB)
+#8 3.541 Collecting numpy==1.26.4 (from -r requirements-service.txt (line 5))
+#8 3.631   Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (62 kB)
+#8 4.040 Collecting scipy==1.14.1 (from -r requirements-service.txt (line 6))
+#8 4.158   Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (113 kB)
+#8 4.329 Collecting joblib==1.4.2 (from -r requirements-service.txt (line 7))
+#8 4.411   Downloading joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+#8 4.544 Collecting python-dotenv==1.0.1 (from -r requirements-service.txt (line 8))
+#8 4.660   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+#8 4.847 Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r requirements-service.txt (line 1))
+#8 4.965   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+#8 5.116 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r requirements-service.txt (line 1))
+#8 5.239   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 5.397 Collecting click>=7.0 (from uvicorn==0.34.0->-r requirements-service.txt (line 2))
+#8 5.507   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 5.648 Collecting h11>=0.8 (from uvicorn==0.34.0->-r requirements-service.txt (line 2))
+#8 5.776   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 5.914 Collecting annotated-types>=0.6.0 (from pydantic==2.10.4->-r requirements-service.txt (line 3))
+#8 6.049   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 7.153 Collecting pydantic-core==2.27.2 (from pydantic==2.10.4->-r requirements-service.txt (line 3))
+#8 7.218   Downloading pydantic_core-2.27.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.6 kB)
+#8 7.359 Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2->-r requirements-service.txt (line 4))
+#8 7.493   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#8 7.646 Collecting anyio<5,>=3.4.0 (from starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r requirements-service.txt (line 1))
+#8 7.744   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 7.898 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r requirements-service.txt (line 1))
+#8 8.022   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 8.161 Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+#8 8.268 Downloading uvicorn-0.34.0-py3-none-any.whl (62 kB)
+#8 8.407 Downloading pydantic-2.10.4-py3-none-any.whl (431 kB)
+#8 8.648 Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (12.1 MB)
+#8 10.39    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 7.1 MB/s eta 0:00:00
+#8 10.53 Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (13.9 MB)
+#8 11.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.9/13.9 MB 14.6 MB/s eta 0:00:00
+#8 11.58 Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (35.3 MB)
+#8 13.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 16.6 MB/s eta 0:00:00
+#8 13.78 Downloading joblib-1.4.2-py3-none-any.whl (301 kB)
+#8 13.88 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+#8 14.02 Downloading pydantic_core-2.27.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (1.8 MB)
+#8 14.14    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 15.9 MB/s eta 0:00:00
+#8 14.27 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 14.41 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 14.52 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 14.62 Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+#8 14.72 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#8 14.86 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 14.95 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 15.03 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 15.17 Installing collected packages: typing-extensions, threadpoolctl, python-dotenv, numpy, joblib, idna, h11, click, annotated-types, uvicorn, scipy, pydantic-core, anyio, starlette, scikit-learn, pydantic, fastapi
+#8 19.95 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.6 h11-0.16.0 idna-3.22 joblib-1.4.2 numpy-1.26.4 pydantic-2.10.4 pydantic-core-2.27.2 python-dotenv-1.0.1 scikit-learn-1.5.2 scipy-1.14.1 starlette-0.41.3 threadpoolctl-3.8.0 typing-extensions-4.16.0 uvicorn-0.34.0
+#8 19.95 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 20.46 
+#8 20.46 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 20.46 [notice] To update, run: pip install --upgrade pip
+#8 DONE 21.7s
+
+#9 [5/8] COPY app/ ./app/
+#9 DONE 0.1s
+
+#10 [6/8] COPY runtime_models/release_v2/model.joblib /app/model/model.joblib
+#10 DONE 0.0s
+
+#11 [7/8] COPY runtime_models/release_v2/release_manifest.json /app/model/release_manifest.json
+#11 DONE 0.0s
+
+#12 [8/8] RUN useradd --create-home --shell /bin/bash appuser && chown -R appuser:appuser /app
+#12 DONE 0.2s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.6s done
+#13 writing image sha256:30581c752d951b758a35bdbe985a4b3629b36e189cf31f63e705d6cde2b7b246 done
+#13 naming to docker.io/library/helpdesk-router:v2 done
+#13 DONE 0.6s
+
+View build details: docker-desktop://dashboard/build/orbstack/orbstack/8tiaktz2hahi1284na37rbuvq
+=== Image sizes ===
+helpdesk-router:v2 30581c752d95 410MB
+helpdesk-router:v1 245485322087 410MB
+=== Step 1: Deploy v2 (candidate / production) ===
+fb50d9f049bc140b3e941340e43624ff464d783cb6793977cd7c59d2901baf9c
+HEALTH: {"status": "ok", "model_loaded": true, "release_id": "release_v2", "model_version": "2.0.0-candidate"}
+VERSION: {"service_version": "0.2.0", "app_env": "docker", "release_id": "release_v2", "profile": "candidate", "model_version": "2.0.0-candidate", "feature_version": "tfidf_word_char_wb_v2", "registry_model_name": "helpdesk_ticket_router", "registry_version": "3", "registry_alias": "production", "mlflow_run_id": "d56b07f7f44a4d50a478ec7eff0bb3b4", "git_commit": "ef55a8b", "data_version": "v1.0.0", "eval_version": "v1.0.0", "confidence_threshold": 0.55}
+PREDICT_OK: {"category": "it_access", "confidence": 0.7019, "needs_human_review": false, "probabilities": {"academic_docs": 0.0976, "billing_grants": 0.1011, "campus_facility": 0.0994, "it_access": 0.7019}, "model_version": "2.0.0-candidate", "release_id": "release_v2", "git_commit": "ef55a8b", "request_id": "d5348c56c0f5", "processing_ms": 3.359}
+PREDICT_INVALID: {"error_code": "empty_text", "detail": "Текст обращения не может быть пустым", "request_id": "34e973523641"}
+SMOKE TEST PASSED
+=== Container resource usage (v2) ===
+name=helpdesk-live cpu=0.39% mem=82.89MiB / 512MiB
+=== Step 2: Rollback v2 -> v1 (previous stable) ===
+helpdesk-live
+f54ac6773642137d292b23d1e5beaefe86d0c0ef90b07ef3512681b31f0ff1c8
+HEALTH: {"status": "ok", "model_loaded": true, "release_id": "release_v1", "model_version": "1.1.0-stable"}
+VERSION: {"service_version": "0.2.0", "app_env": "docker", "release_id": "release_v1", "profile": "stable_v1", "model_version": "1.1.0-stable", "feature_version": "tfidf_word_bigrams_v1", "registry_model_name": "helpdesk_ticket_router", "registry_version": "1", "registry_alias": "previous", "mlflow_run_id": "4b93e04f96644758a3896efd39f8e52e", "git_commit": "ef55a8b", "data_version": "v1.0.0", "eval_version": "v1.0.0", "confidence_threshold": 0.55}
+PREDICT_OK: {"category": "it_access", "confidence": 0.6127, "needs_human_review": false, "probabilities": {"academic_docs": 0.1161, "billing_grants": 0.1417, "campus_facility": 0.1295, "it_access": 0.6127}, "model_version": "1.1.0-stable", "release_id": "release_v1", "git_commit": "ef55a8b", "request_id": "1a75f785cc5b", "processing_ms": 4.759}
+PREDICT_INVALID: {"error_code": "empty_text", "detail": "Текст обращения не может быть пустым", "request_id": "4e14726dbb3c"}
+SMOKE TEST PASSED
+=== Step 3: Restore v2 (target production release) ===
+helpdesk-live
+4dfd238f4f1cb7bc92630650b9c719926bd2e2863e614f74cd416a45e7c44174
+HEALTH: {"status": "ok", "model_loaded": true, "release_id": "release_v2", "model_version": "2.0.0-candidate"}
+VERSION: {"service_version": "0.2.0", "app_env": "docker", "release_id": "release_v2", "profile": "candidate", "model_version": "2.0.0-candidate", "feature_version": "tfidf_word_char_wb_v2", "registry_model_name": "helpdesk_ticket_router", "registry_version": "3", "registry_alias": "production", "mlflow_run_id": "d56b07f7f44a4d50a478ec7eff0bb3b4", "git_commit": "ef55a8b", "data_version": "v1.0.0", "eval_version": "v1.0.0", "confidence_threshold": 0.55}
+PREDICT_OK: {"category": "it_access", "confidence": 0.7019, "needs_human_review": false, "probabilities": {"academic_docs": 0.0976, "billing_grants": 0.1011, "campus_facility": 0.0994, "it_access": 0.7019}, "model_version": "2.0.0-candidate", "release_id": "release_v2", "git_commit": "ef55a8b", "request_id": "71c70e0709f4", "processing_ms": 1.813}
+PREDICT_INVALID: {"error_code": "empty_text", "detail": "Текст обращения не может быть пустым", "request_id": "c94439c7089c"}
+SMOKE TEST PASSED
+helpdesk-live

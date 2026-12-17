@@ -1,0 +1,17 @@
+[2026-12-17T16:48:45.571+0300] {dag.py:4451} INFO - created dagrun <DagRun helpdesk_ml_lifecycle @ 2026-12-16 00:00:00+00:00: manual__2026-12-16T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-17T16:48:46.149+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=helpdesk_ml_lifecycle, task_id=prepare, run_id=manual__2026-12-16T00:00:00+00:00, execution_date=20261216T000000, start_date=, end_date=20261217T134846
+[2026-12-17T16:48:46.887+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=helpdesk_ml_lifecycle, task_id=train, run_id=manual__2026-12-16T00:00:00+00:00, execution_date=20261216T000000, start_date=, end_date=20261217T134846
+[2026-12-17T16:48:51.117+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=helpdesk_ml_lifecycle, task_id=evaluate, run_id=manual__2026-12-16T00:00:00+00:00, execution_date=20261216T000000, start_date=, end_date=20261217T134851
+[2026-12-17 16:48:51,136] {taskinstance.py:3311} ERROR - Task failed with exception
+    raise QualityGateError(
+pipeline.validate.QualityGateError: Quality gate FAILED for profile 'baseline': macro_f1=0.7827 (< 0.8)
+[2026-12-17T16:48:51.136+0300] {taskinstance.py:3311} ERROR - Task failed with exception
+    raise QualityGateError(
+pipeline.validate.QualityGateError: Quality gate FAILED for profile 'baseline': macro_f1=0.7827 (< 0.8)
+[2026-12-17T16:48:51.140+0300] {taskinstance.py:1225} INFO - Marking task as FAILED. dag_id=helpdesk_ml_lifecycle, task_id=validate, run_id=manual__2026-12-16T00:00:00+00:00, execution_date=20261216T000000, start_date=, end_date=20261217T134851
+[2026-12-17T16:48:51.143+0300] {dag.py:3090} ERROR - Task failed; ti=<TaskInstance: helpdesk_ml_lifecycle.validate manual__2026-12-16T00:00:00+00:00 [failed]>
+    raise QualityGateError(
+pipeline.validate.QualityGateError: Quality gate FAILED for profile 'baseline': macro_f1=0.7827 (< 0.8)
+[2026-12-17T16:48:51.150+0300] {dagrun.py:823} ERROR - Marking run <DagRun helpdesk_ml_lifecycle @ 2026-12-16 00:00:00+00:00: manual__2026-12-16T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> failed
+[2026-12-17T16:48:51.150+0300] {dagrun.py:905} INFO - DagRun Finished: dag_id=helpdesk_ml_lifecycle, execution_date=2026-12-16 00:00:00+00:00, run_id=manual__2026-12-16T00:00:00+00:00, run_start_date=2026-12-16 00:00:00+00:00, run_end_date=2026-12-17 13:48:51.150275+00:00, run_duration=136131.150275, state=failed, external_trigger=False, run_type=manual, data_interval_start=2026-12-16 00:00:00+00:00, data_interval_end=2026-12-16 00:00:00+00:00, dag_hash=None
+DagRun failed

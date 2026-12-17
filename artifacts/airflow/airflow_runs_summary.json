@@ -1,0 +1,82 @@
+{
+  "dag_id": "helpdesk_ml_lifecycle",
+  "runs": [
+    {
+      "run_id": "manual__2026-12-15T00:00:00+00:00",
+      "execution_date": "2026-12-15T00:00:00+00:00",
+      "dag_state": "success",
+      "conf": {
+        "profile": "stable_v1",
+        "alias": "previous",
+        "run_tag": "release_v1"
+      },
+      "task_states": {
+        "prepare": "success",
+        "train": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      }
+    },
+    {
+      "run_id": "manual__2026-12-16T00:00:00+00:00",
+      "execution_date": "2026-12-16T00:00:00+00:00",
+      "dag_state": "failed",
+      "conf": {
+        "profile": "baseline",
+        "run_tag": "baseline_blocked"
+      },
+      "task_states": {
+        "prepare": "success",
+        "train": "success",
+        "evaluate": "success",
+        "validate": "failed",
+        "publish": "upstream_failed"
+      }
+    },
+    {
+      "run_id": "manual__2026-12-17T00:00:00+00:00",
+      "execution_date": "2026-12-17T00:00:00+00:00",
+      "dag_state": "success",
+      "conf": {
+        "profile": "candidate",
+        "alias": "production",
+        "run_tag": "release_v2"
+      },
+      "task_states": {
+        "prepare": "success",
+        "train": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      }
+    },
+    {
+      "run_id": "manual__2026-12-18T00:00:00+00:00",
+      "execution_date": "2026-12-18T00:00:00+00:00",
+      "dag_state": "success",
+      "conf": {
+        "profile": "candidate",
+        "alias": "production",
+        "run_tag": "release_v2"
+      },
+      "task_states": {
+        "prepare": "success",
+        "train": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      }
+    }
+  ],
+  "idempotency_check": {
+    "before_model_sha256": "c38570fbc57434b81665f708f8cb988fe429ccddb08bd38e48ce16ce2bde0009",
+    "after_model_sha256": "d029b65bc6b7d9359992e75b23027d0e70ef60e5bf1844a9ab7af65f70506df6",
+    "model_sha256_equal": false,
+    "before_macro_f1": 0.9365,
+    "after_macro_f1": 0.9365,
+    "metrics_equal": true,
+    "before_run_id": "4d997e9cef7449fb8dc85e8fbdc117e1",
+    "after_run_id": "d56b07f7f44a4d50a478ec7eff0bb3b4"
+  }
+}

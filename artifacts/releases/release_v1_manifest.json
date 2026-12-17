@@ -1,0 +1,40 @@
+{
+  "published_at": "2026-12-17T13:48:43+00:00",
+  "release_id": "release_v1",
+  "registry_model_name": "helpdesk_ticket_router",
+  "registry_version": "1",
+  "registry_alias": "previous",
+  "profile": "stable_v1",
+  "model_version": "1.1.0-stable",
+  "feature_version": "tfidf_word_bigrams_v1",
+  "git_commit": "ef55a8b",
+  "data_version": "v1.0.0",
+  "data_sha256": "ad5a585c856cbdb0ea55cd03116ef61de7af9a4ae0b911c8398a23301d754d2d",
+  "eval_version": "v1.0.0",
+  "eval_sha256": "bf951eaee5f359c02a582a2450dc5f39bd3a5abfb5d0f91873ce9823595cbe88",
+  "model_sha256": "e63dbcd60db002d700d4866ee7d128674bcd52f45d15f2dfdeda440a192531c0",
+  "seed": 42,
+  "confidence_threshold": 0.55,
+  "mlflow_experiment_name": "helpdesk_ticket_routing",
+  "mlflow_experiment_id": "1",
+  "mlflow_run_id": "4b93e04f96644758a3896efd39f8e52e",
+  "quality_gate_status": "PASS",
+  "metrics": {
+    "macro_f1": 0.8875,
+    "accuracy": 0.8824,
+    "min_class_f1": 0.75,
+    "invalid_rejection_rate": 1.0,
+    "valid_cases": 17,
+    "invalid_cases": 3,
+    "errors_count": 2,
+    "avg_inference_ms": 0.206,
+    "p95_inference_ms": 0.341
+  },
+  "per_class_f1": {
+    "academic_docs": 0.75,
+    "billing_grants": 1.0,
+    "campus_facility": 1.0,
+    "it_access": 0.8
+  },
+  "runtime_model_path": "runtime_models/release_v1/model.joblib"
+}

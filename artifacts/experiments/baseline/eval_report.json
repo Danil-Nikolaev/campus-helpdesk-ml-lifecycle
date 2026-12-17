@@ -1,0 +1,107 @@
+{
+  "evaluated_at": "2026-12-17T13:48:48+00:00",
+  "profile": "baseline",
+  "model_version": "1.0.0-baseline",
+  "release_id": "release_v0_baseline",
+  "feature_version": "tfidf_word_small_v1",
+  "git_commit": "ef55a8b",
+  "data_version": "v1.0.0",
+  "data_sha256": "ad5a585c856cbdb0ea55cd03116ef61de7af9a4ae0b911c8398a23301d754d2d",
+  "eval_version": "v1.0.0",
+  "eval_sha256": "bf951eaee5f359c02a582a2450dc5f39bd3a5abfb5d0f91873ce9823595cbe88",
+  "model_sha256": "d8eff3c792a22de157a58b50c1b821288cde7a5b8653367b9af7e02b1599db9b",
+  "seed": 42,
+  "python_version": "3.12.8",
+  "sklearn_version": "1.5.2",
+  "metrics": {
+    "macro_f1": 0.7827,
+    "accuracy": 0.7647,
+    "min_class_f1": 0.6667,
+    "invalid_rejection_rate": 1.0,
+    "valid_cases": 17,
+    "invalid_cases": 3,
+    "errors_count": 4,
+    "avg_inference_ms": 0.159,
+    "p95_inference_ms": 0.224
+  },
+  "per_class_f1": {
+    "academic_docs": 0.75,
+    "billing_grants": 0.8571,
+    "campus_facility": 0.8571,
+    "it_access": 0.6667
+  },
+  "classes": [
+    "academic_docs",
+    "billing_grants",
+    "campus_facility",
+    "it_access"
+  ],
+  "confusion_matrix": [
+    [
+      3,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      3,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      3,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      4
+    ]
+  ],
+  "error_cases": [
+    {
+      "id": "eval_04",
+      "case_type": "regular",
+      "expected": "billing_grants",
+      "predicted": "it_access",
+      "confidence": 0.4488,
+      "needs_human_review": true,
+      "text": "В этом месяце не пришла повышенная академическая стипендия, хотя приказ уже вышел"
+    },
+    {
+      "id": "eval_13",
+      "case_type": "boundary",
+      "expected": "it_access",
+      "predicted": "academic_docs",
+      "confidence": 0.3589,
+      "needs_human_review": true,
+      "text": "В ЛМС нажимаю кнопку выгрузить справку об обучении, но открывается пустая страница с ошибкой 403"
+    },
+    {
+      "id": "eval_15",
+      "case_type": "boundary",
+      "expected": "academic_docs",
+      "predicted": "it_access",
+      "confidence": 0.3594,
+      "needs_human_review": true,
+      "text": "Не пускает в электронную зачётку, но при этом оценки за экзамен в расписании тоже пропали"
+    },
+    {
+      "id": "eval_16",
+      "case_type": "boundary",
+      "expected": "campus_facility",
+      "predicted": "it_access",
+      "confidence": 0.331,
+      "needs_human_review": true,
+      "text": "Забронировали переговорку для защиты проекта, а дверь закрыта и карточка доступа не открывает замок"
+    }
+  ],
+  "mlflow_tracking_uri": "sqlite:////Users/danilnikolaev/university/HSE/module 6/ml_lifecycle/mlflow.db",
+  "mlflow_experiment_name": "helpdesk_ticket_routing",
+  "mlflow_experiment_id": "1",
+  "mlflow_run_id": "1ee78e394c0b4380b8e4f6ac656ef743"
+}
